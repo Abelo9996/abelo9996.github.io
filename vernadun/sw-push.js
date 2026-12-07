@@ -1,4 +1,4 @@
-// Vernadun's service worker: only push notifications for the community.
+// Lusaper's service worker: only push notifications for the community.
 // It caches nothing and never touches page requests (no fetch handler), so
 // the site loads exactly as it does without it.
 
@@ -8,7 +8,7 @@ self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener("push", (event) => {
   let data = {};
   try { data = event.data ? event.data.json() : {}; } catch { data = {}; }
-  const title = data.title || "Vernadun";
+  const title = data.title || "Lusaper";
   const scope = self.registration.scope;
   event.waitUntil(self.registration.showNotification(title, {
     body: data.body || "Something new in the community",
