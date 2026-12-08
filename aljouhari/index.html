@@ -137,45 +137,7 @@
 
   /* ---------- CAPABILITIES ---------- */
 
-  /* ============ BUILDINGS ============ */
-  .bld{background:var(--bg)}
-  .bld-row{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);gap:84px;align-items:center}
-  .bld-row+.bld-row{margin-top:120px}
-  .bld-row.rev{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
-  .bld-row.rev .bld-media{order:2}
-  .bld-media{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:14px;aspect-ratio:3/2}
-  .bld-media img{width:100%;height:100%;object-fit:cover;min-height:0}
-  .bld-media img:first-child{grid-row:1/3}
-  .bld-copy .kicker{display:block;margin-bottom:20px}
-  .bld-copy h3{font-size:clamp(32px,3.5vw,50px)}
-  .bld-copy h3 em{font-style:italic;color:var(--gold)}
-  .bld-copy p{color:var(--muted);font-size:17px;margin-top:24px;max-width:520px}
-  .bld-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px;margin-top:32px;border-top:1px solid var(--line)}
-  .bld-list li{padding:15px 0;border-bottom:1px solid var(--line);font-family:'Jost';font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);display:flex;align-items:center;gap:14px}
-  .bld-list li::before{content:"";width:7px;height:7px;flex:none;background:var(--gold);transform:rotate(45deg)}
-  .bld-copy .thin-btn{margin-top:36px}
-  body.ar .bld-list li{letter-spacing:normal;text-transform:none;font-size:14.5px}
-  .gallery figure.board{grid-column:1/-1;aspect-ratio:3/2;background:#fff}
-  .gallery figure.board img{object-fit:contain}
-  .gallery figure.board:hover img{transform:none}
-  .gallery figure.board figcaption{display:none}
-  @media(max-width:1024px){
-    .bld-row,.bld-row.rev{grid-template-columns:minmax(0,1fr);gap:44px}
-    .bld-row+.bld-row{margin-top:84px}
-    .bld-row.rev .bld-media{order:0}
-    .bld-copy p{max-width:none}
-  }
-  @media(max-width:560px){
-    .bld-media{gap:8px}
-    .bld-row+.bld-row{margin-top:64px}
-    .bld-list{gap:0 18px}
-    .bld-list li{font-size:10.5px;letter-spacing:.12em;gap:10px}
-    .gallery figure.board,.gallery figure.board.span{aspect-ratio:3/2}
-  }
-  @media(max-width:400px){
-    .bld-list{grid-template-columns:minmax(0,1fr)}
-  }
-  .services{background:var(--paper)}
+  .services{background:var(--bg)}
   .cap-layout{display:grid;grid-template-columns:.82fr 1.18fr;gap:90px;align-items:start}
   .cap-intro{position:sticky;top:120px}
   .cap-intro .kicker{display:block;margin-bottom:22px}
@@ -709,6 +671,76 @@
     .hero-media img{transform:none!important}
     .hero .kicker,.hero h1,.hero p,.hero-actions{opacity:1!important;transform:none!important}
   }
+
+  /* ============ REFINEMENT PASS: quieter chrome, image-led sections ============ */
+  /* Buildings: a dark statement, then two tall image panels */
+  .bld{background:var(--ink);color:#fff;border-top:1px solid var(--line-dark)}
+  .bld-head{text-align:center;padding-top:150px;padding-bottom:96px}
+  .bld-head .kicker{display:block;margin-bottom:26px;color:var(--gold-soft)}
+  .bld-head h2{font-size:clamp(34px,4.4vw,58px);font-weight:300}
+  .bld-head h2 em{font-style:italic;color:var(--gold-soft)}
+  .bld-head p{max-width:620px;margin:26px auto 0;color:rgba(255,255,255,.66);font-size:17px;font-weight:300}
+  .bld-line{display:block;width:1px;height:64px;margin:54px auto 0;background:linear-gradient(var(--gold-soft),transparent)}
+  .bld-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+  .bld-panel{position:relative;overflow:hidden;min-height:clamp(620px,88vh,900px);display:flex;align-items:flex-end;isolation:isolate}
+  .bld-bg{position:absolute;inset:0;z-index:-1}
+  .bld-bg img{width:100%;height:100%;object-fit:cover;transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
+  .bld-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,13,10,.2) 0%,rgba(14,13,10,.12) 22%,rgba(14,13,10,.7) 50%,rgba(14,13,10,.92) 76%,rgba(14,13,10,.97) 100%)}
+  .bld-panel:hover .bld-bg img{transform:scale(1.045)}
+  .bld-in{position:relative;width:100%;max-width:640px;padding:0 clamp(28px,5vw,76px) clamp(44px,6vw,76px)}
+  .bld-num{display:block;font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.2em;color:rgba(255,255,255,.55);margin-bottom:22px}
+  .bld-in .kicker{display:block;color:var(--gold-soft);margin-bottom:14px}
+  .bld-in h3{font-size:clamp(32px,3.3vw,48px);color:#fff}
+  .bld-in h3 em{font-style:italic;color:var(--gold-soft)}
+  .bld-in p{margin-top:18px;color:rgba(255,255,255,.74);font-size:15.5px;font-weight:300;max-width:500px}
+  .bld-list{list-style:none;display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;padding-top:24px;border-top:1px solid rgba(255,255,255,.18)}
+  .bld-list li{font-family:'Jost';font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.86);display:flex;align-items:center;gap:10px}
+  .bld-list li::before{content:"";width:5px;height:5px;flex:none;background:var(--gold-soft);transform:rotate(45deg)}
+  .bld-link{display:inline-flex;align-items:center;gap:16px;margin-top:34px;font-family:'Jost';font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:#fff}
+  .bld-link i{display:block;width:44px;height:1px;background:var(--gold-soft);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+  .bld-link:hover i{width:78px}
+  body.ar .bld-list li,body.ar .bld-link{letter-spacing:normal;text-transform:none;font-size:14.5px}
+  body.ar .bld-in h3,body.ar .bld-head h2{font-family:'Amiri',serif}
+
+  /* Portfolio filters: plain text tabs with a hairline, no boxes */
+  .gallery-filters{gap:4px 34px;max-width:1060px;margin-bottom:64px}
+  .gf,.gf:hover,.gf.active{background:none;border:0;padding:10px 0}
+  .gf{position:relative;color:rgba(255,255,255,.48);letter-spacing:.2em}
+  .gf::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:1px;background:var(--gold-soft);transform:scaleX(0);transform-origin:center;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+  .gf:hover,.gf.active{color:#fff}
+  .gf.active::after{transform:scaleX(1)}
+  body.ar .gf{letter-spacing:normal}
+
+  /* Hero: let the photograph carry it; copy sits low, overlay is lighter */
+  @media(min-width:861px) and (min-height:700px){
+    .hero{align-items:flex-end}
+    .hero-inner{margin:0 auto;width:100%;max-width:var(--max);padding:0 40px clamp(120px,17vh,170px)}
+    .hero .kicker{color:rgba(255,255,255,.84)}
+    .hero h1{max-width:760px}
+    .hero h1{font-size:clamp(46px,5.6vw,86px);margin-top:20px;text-shadow:0 2px 40px rgba(14,13,10,.35)}
+    .hero p{font-size:17px;margin:24px 0 36px;max-width:480px;color:rgba(255,255,255,.86)}
+    .hero-media::after{background:linear-gradient(180deg,rgba(14,13,10,.6) 0%,rgba(14,13,10,.1) 24%,rgba(14,13,10,.28) 50%,rgba(14,13,10,.88) 100%),linear-gradient(90deg,rgba(14,13,10,.62) 0%,rgba(14,13,10,0) 64%)}
+    html[dir="rtl"] .hero-media::after{background:linear-gradient(180deg,rgba(14,13,10,.6) 0%,rgba(14,13,10,.1) 24%,rgba(14,13,10,.28) 50%,rgba(14,13,10,.88) 100%),linear-gradient(270deg,rgba(14,13,10,.62) 0%,rgba(14,13,10,0) 64%)}
+  }
+
+  @media(max-width:1024px){
+    .bld-head{padding-top:104px;padding-bottom:70px}
+  }
+  @media(max-width:860px){
+    .bld-panels{grid-template-columns:minmax(0,1fr)}
+    .bld-panel{min-height:clamp(520px,78vh,680px)}
+  }
+  @media(max-width:560px){
+    .bld-head{padding-top:78px;padding-bottom:54px}
+    .bld-line{height:44px;margin-top:38px}
+    .bld-in p{font-size:15px}
+    .bld-list{gap:9px 16px}
+    .bld-list li{font-size:10px;letter-spacing:.16em}
+    .gallery-filters{gap:0 26px;margin-bottom:38px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .bld-bg img{transition:none}
+  }
 </style>
 </head>
 <body>
@@ -791,56 +823,36 @@
 </section>
 
 <!-- BUILDINGS -->
-<section class="block bld" id="buildings">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="kicker" data-i18n="bl.kicker">What we build</span>
-      <h2 data-i18n="bl.h2">Buildings, delivered <em>complete.</em></h2>
-      <div class="rule"></div>
-      <p data-i18n="bl.p">Beyond individual trades, we deliver whole buildings: the facility blocks that keep a site running and the homes people live in, from foundation to handover.</p>
-    </div>
-    <div class="bld-row reveal">
-      <div class="bld-media">
-        <img src="images/buildings/facility-01.jpg" alt="Two-storey facility building with red steel dummy columns" loading="lazy">
-        <img src="images/buildings/facility-05.jpg" alt="Glazed entrance lobby of a facility building" loading="lazy">
-        <img src="images/buildings/facility-04.jpg" alt="Panel-clad facility building with dummy columns" loading="lazy">
-      </div>
-      <div class="bld-copy">
+<section class="bld" id="buildings">
+  <div class="wrap bld-head reveal">
+    <span class="kicker" data-i18n="bl.kicker">What we build</span>
+    <h2 data-i18n="bl.h2">Buildings, delivered <em>complete.</em></h2>
+    <p data-i18n="bl.p">Beyond individual trades, we deliver whole buildings: the facility blocks that keep a site running and the homes people live in, from foundation to handover.</p>
+    <span class="bld-line" aria-hidden="true"></span>
+  </div>
+  <div class="bld-panels">
+    <article class="bld-panel reveal">
+      <div class="bld-bg"><img src="images/buildings/facility-01.jpg" alt="Two-storey facility building with red steel dummy columns" loading="lazy"></div>
+      <div class="bld-in">
+        <span class="bld-num" aria-hidden="true">01</span>
         <span class="kicker" data-i18n="bf.k">Facility Buildings</span>
         <h3 data-i18n="bf.h3">The buildings a site <em>runs on.</em></h3>
         <p data-i18n="bf.p">Kitchen, dining, laundry, gym and supermarket buildings, built as complete structures: steel frame and insulated panel envelope, dummy columns and canopies, glazing, flooring and MEP.</p>
-        <ul class="bld-list">
-          <li data-i18n="bf.l1">Kitchens</li>
-          <li data-i18n="bf.l2">Dining Halls</li>
-          <li data-i18n="bf.l3">Laundries</li>
-          <li data-i18n="bf.l4">Gyms</li>
-          <li data-i18n="bf.l5">Supermarkets</li>
-          <li data-i18n="bf.l6">Mosques</li>
-        </ul>
-        <a href="#portfolio" class="thin-btn" data-pf="facility" data-i18n="bf.btn">View facility projects</a>
+        <ul class="bld-list"><li data-i18n="bf.l1">Kitchens</li><li data-i18n="bf.l2">Dining Halls</li><li data-i18n="bf.l3">Laundries</li><li data-i18n="bf.l4">Gyms</li><li data-i18n="bf.l5">Supermarkets</li><li data-i18n="bf.l6">Mosques</li></ul>
+        <a href="#portfolio" class="bld-link" data-pf="facility"><span data-i18n="bf.btn">View facility projects</span><i aria-hidden="true"></i></a>
       </div>
-    </div>
-    <div class="bld-row rev reveal">
-      <div class="bld-media">
-        <img src="images/buildings/residential-01.jpg" alt="Contemporary G+2 villa with stone cladding and full-height glazing" loading="lazy">
-        <img src="images/buildings/residential-02.jpg" alt="G+2 residential building" loading="lazy">
-        <img src="images/buildings/interior-01.jpg" alt="Finished bedroom interior with fitted joinery" loading="lazy">
-      </div>
-      <div class="bld-copy">
+    </article>
+    <article class="bld-panel reveal">
+      <div class="bld-bg"><img src="images/buildings/residential-01.jpg" alt="Contemporary G+2 villa with stone cladding and full-height glazing" loading="lazy"></div>
+      <div class="bld-in">
+        <span class="bld-num" aria-hidden="true">02</span>
         <span class="kicker" data-i18n="br.k">Villas &amp; Residences</span>
         <h3 data-i18n="br.h3">Homes from <em>G+1 to G+4.</em></h3>
         <p data-i18n="br.p">Private villas and residential buildings in reinforced concrete, precast and light gauge steel frame, finished inside and out, from the structure to the joinery.</p>
-        <ul class="bld-list">
-          <li data-i18n="br.l1">G+1 Villas</li>
-          <li data-i18n="br.l2">G+2 Villas</li>
-          <li data-i18n="br.l3">G+2 Residential Buildings</li>
-          <li data-i18n="br.l4">G+3 Residences</li>
-          <li data-i18n="br.l5">G+4 Residential Buildings</li>
-          <li data-i18n="br.l6">Interior Fit-Out</li>
-        </ul>
-        <a href="#portfolio" class="thin-btn" data-pf="residential" data-i18n="br.btn">View residential projects</a>
+        <ul class="bld-list"><li data-i18n="br.l1">G+1 Villas</li><li data-i18n="br.l2">G+2 Villas</li><li data-i18n="br.l3">G+2 Residential Buildings</li><li data-i18n="br.l4">G+3 Residences</li><li data-i18n="br.l5">G+4 Residential Buildings</li><li data-i18n="br.l6">Interior Fit-Out</li></ul>
+        <a href="#portfolio" class="bld-link" data-pf="residential"><span data-i18n="br.btn">View residential projects</span><i aria-hidden="true"></i></a>
       </div>
-    </div>
+    </article>
   </div>
 </section>
 
