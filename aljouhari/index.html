@@ -136,7 +136,46 @@
   .fig .l{font-family:'Jost';font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-top:12px}
 
   /* ---------- CAPABILITIES ---------- */
-  .services{background:var(--bg)}
+
+  /* ============ BUILDINGS ============ */
+  .bld{background:var(--bg)}
+  .bld-row{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);gap:84px;align-items:center}
+  .bld-row+.bld-row{margin-top:120px}
+  .bld-row.rev{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+  .bld-row.rev .bld-media{order:2}
+  .bld-media{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:14px;aspect-ratio:3/2}
+  .bld-media img{width:100%;height:100%;object-fit:cover;min-height:0}
+  .bld-media img:first-child{grid-row:1/3}
+  .bld-copy .kicker{display:block;margin-bottom:20px}
+  .bld-copy h3{font-size:clamp(32px,3.5vw,50px)}
+  .bld-copy h3 em{font-style:italic;color:var(--gold)}
+  .bld-copy p{color:var(--muted);font-size:17px;margin-top:24px;max-width:520px}
+  .bld-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px;margin-top:32px;border-top:1px solid var(--line)}
+  .bld-list li{padding:15px 0;border-bottom:1px solid var(--line);font-family:'Jost';font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);display:flex;align-items:center;gap:14px}
+  .bld-list li::before{content:"";width:7px;height:7px;flex:none;background:var(--gold);transform:rotate(45deg)}
+  .bld-copy .thin-btn{margin-top:36px}
+  body.ar .bld-list li{letter-spacing:normal;text-transform:none;font-size:14.5px}
+  .gallery figure.board{grid-column:1/-1;aspect-ratio:3/2;background:#fff}
+  .gallery figure.board img{object-fit:contain}
+  .gallery figure.board:hover img{transform:none}
+  .gallery figure.board figcaption{display:none}
+  @media(max-width:1024px){
+    .bld-row,.bld-row.rev{grid-template-columns:minmax(0,1fr);gap:44px}
+    .bld-row+.bld-row{margin-top:84px}
+    .bld-row.rev .bld-media{order:0}
+    .bld-copy p{max-width:none}
+  }
+  @media(max-width:560px){
+    .bld-media{gap:8px}
+    .bld-row+.bld-row{margin-top:64px}
+    .bld-list{gap:0 18px}
+    .bld-list li{font-size:10.5px;letter-spacing:.12em;gap:10px}
+    .gallery figure.board,.gallery figure.board.span{aspect-ratio:3/2}
+  }
+  @media(max-width:400px){
+    .bld-list{grid-template-columns:minmax(0,1fr)}
+  }
+  .services{background:var(--paper)}
   .cap-layout{display:grid;grid-template-columns:.82fr 1.18fr;gap:90px;align-items:start}
   .cap-intro{position:sticky;top:120px}
   .cap-intro .kicker{display:block;margin-bottom:22px}
@@ -681,6 +720,7 @@
     <nav>
       <ul>
         <li><a href="#intro" data-i18n="nav.about">About</a></li>
+        <li><a href="#buildings" data-i18n="nav.buildings">Buildings</a></li>
         <li><a href="#services" data-i18n="nav.expertise">Expertise</a></li>
         <li><a href="#collections" data-i18n="nav.collections">Collections</a></li>
         <li><a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a></li>
@@ -702,11 +742,12 @@
     <img class="on" src="images/hero/dubai-g2-villa.jpg" alt="G+2 villa with landscaped garden in Dubai">
     <img src="images/hero/dubai-g3-residences.jpg" alt="G+3 residences with roof terraces and the Downtown Dubai skyline" loading="lazy">
     <img src="images/hero/dubai-g3-townhouses.jpg" alt="G+3 townhouses with roof pergolas in Dubai" loading="lazy">
+    <img src="images/hero/facility-building.jpg" alt="Two-storey facility building with red steel dummy columns and canopies" loading="lazy">
   </div>
   <div class="wrap hero-inner">
     <span class="kicker" data-i18n="hero.kicker">Dubai · United Arab Emirates · Est. 1999</span>
     <h1 data-i18n="hero.title">Where structure<br>meets <em>craft.</em></h1>
-    <p data-i18n="hero.p">A quarter-century of technical and building construction expertise across the Emirates, from industrial floors and steel structures to private pools, bespoke kitchens and dressing rooms.</p>
+    <p data-i18n="hero.p">A quarter-century of technical and building construction expertise across the Emirates, from facility buildings, villas and residences to industrial floors, private pools and bespoke interiors.</p>
     <div class="hero-actions">
       <a href="#collections" class="thin-btn on-dark" data-i18n="hero.view">Explore the collections</a>
       <a href="#contact" class="thin-btn solid" data-i18n="hero.start">Start a project</a>
@@ -716,6 +757,7 @@
     <button class="hs on" type="button" aria-label="G+2 Villas"><span class="hs-l" data-i18n="hero.s1">G+2 Villas</span><span class="hs-bar"><i></i></span></button>
     <button class="hs" type="button" aria-label="G+3 Residences"><span class="hs-l" data-i18n="hero.s2">G+3 Residences</span><span class="hs-bar"><i></i></span></button>
     <button class="hs" type="button" aria-label="G+3 Townhouses"><span class="hs-l" data-i18n="hero.s3">G+3 Townhouses</span><span class="hs-bar"><i></i></span></button>
+    <button class="hs" type="button" aria-label="Facility Buildings"><span class="hs-l" data-i18n="hero.s4">Facility Buildings</span><span class="hs-bar"><i></i></span></button>
   </div>
   <div class="scroll-hint"><span data-i18n="hero.scroll">Scroll</span><span class="ln"></span></div>
 </section>
@@ -724,8 +766,8 @@
 <section class="block intro" id="intro">
   <div class="wrap intro-grid">
     <div class="intro-figure reveal">
-      <img class="main" src="images/portfolio/staircase-1.jpg" alt="Finished tiled staircase">
-      <img class="accent" src="images/work-01.jpg" alt="Palisade boundary fence">
+      <img class="main" src="images/buildings/intro-main.jpg" alt="Covered walkway between facility buildings with steel canopies">
+      <img class="accent" src="images/buildings/intro-accent.jpg" alt="Facility building with dummy columns and glazing">
       <div class="yrs"><div class="n" data-num="25">25</div><div class="l" data-i18n="intro.badge">Years of<br>craftsmanship</div></div>
     </div>
     <div class="intro-copy reveal">
@@ -748,6 +790,60 @@
   </div>
 </section>
 
+<!-- BUILDINGS -->
+<section class="block bld" id="buildings">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="bl.kicker">What we build</span>
+      <h2 data-i18n="bl.h2">Buildings, delivered <em>complete.</em></h2>
+      <div class="rule"></div>
+      <p data-i18n="bl.p">Beyond individual trades, we deliver whole buildings: the facility blocks that keep a site running and the homes people live in, from foundation to handover.</p>
+    </div>
+    <div class="bld-row reveal">
+      <div class="bld-media">
+        <img src="images/buildings/facility-01.jpg" alt="Two-storey facility building with red steel dummy columns" loading="lazy">
+        <img src="images/buildings/facility-05.jpg" alt="Glazed entrance lobby of a facility building" loading="lazy">
+        <img src="images/buildings/facility-04.jpg" alt="Panel-clad facility building with dummy columns" loading="lazy">
+      </div>
+      <div class="bld-copy">
+        <span class="kicker" data-i18n="bf.k">Facility Buildings</span>
+        <h3 data-i18n="bf.h3">The buildings a site <em>runs on.</em></h3>
+        <p data-i18n="bf.p">Kitchen, dining, laundry, gym and supermarket buildings, built as complete structures: steel frame and insulated panel envelope, dummy columns and canopies, glazing, flooring and MEP.</p>
+        <ul class="bld-list">
+          <li data-i18n="bf.l1">Kitchens</li>
+          <li data-i18n="bf.l2">Dining Halls</li>
+          <li data-i18n="bf.l3">Laundries</li>
+          <li data-i18n="bf.l4">Gyms</li>
+          <li data-i18n="bf.l5">Supermarkets</li>
+          <li data-i18n="bf.l6">Mosques</li>
+        </ul>
+        <a href="#portfolio" class="thin-btn" data-pf="facility" data-i18n="bf.btn">View facility projects</a>
+      </div>
+    </div>
+    <div class="bld-row rev reveal">
+      <div class="bld-media">
+        <img src="images/buildings/residential-01.jpg" alt="Contemporary G+2 villa with stone cladding and full-height glazing" loading="lazy">
+        <img src="images/buildings/residential-02.jpg" alt="G+2 residential building" loading="lazy">
+        <img src="images/buildings/interior-01.jpg" alt="Finished bedroom interior with fitted joinery" loading="lazy">
+      </div>
+      <div class="bld-copy">
+        <span class="kicker" data-i18n="br.k">Villas &amp; Residences</span>
+        <h3 data-i18n="br.h3">Homes from <em>G+1 to G+4.</em></h3>
+        <p data-i18n="br.p">Private villas and residential buildings in reinforced concrete, precast and light gauge steel frame, finished inside and out, from the structure to the joinery.</p>
+        <ul class="bld-list">
+          <li data-i18n="br.l1">G+1 Villas</li>
+          <li data-i18n="br.l2">G+2 Villas</li>
+          <li data-i18n="br.l3">G+2 Residential Buildings</li>
+          <li data-i18n="br.l4">G+3 Residences</li>
+          <li data-i18n="br.l5">G+4 Residential Buildings</li>
+          <li data-i18n="br.l6">Interior Fit-Out</li>
+        </ul>
+        <a href="#portfolio" class="thin-btn" data-pf="residential" data-i18n="br.btn">View residential projects</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CAPABILITIES -->
 <section class="block services" id="services">
   <div class="wrap cap-layout">
@@ -762,6 +858,13 @@
       </div>
     </div>
     <div class="cap-groups">
+      <div class="cap-group reveal">
+        <h4 data-i18n="svc.grpE">Buildings</h4>
+        <a class="cap-row" href="#buildings"><span class="rn" data-i18n="svc.n15">Facility Buildings</span><span class="rd" data-i18n="svc.d15">Kitchens, dining halls, laundries, gyms and supermarkets.</span></a>
+        <a class="cap-row" href="#buildings"><span class="rn" data-i18n="svc.n16">Villas &amp; Residences</span><span class="rd" data-i18n="svc.d16">G+1 to G+4 homes and residential buildings.</span></a>
+        <a class="cap-row" href="#buildings"><span class="rn" data-i18n="svc.n17">Mosques</span><span class="rd" data-i18n="svc.d17">Prayer halls, ablution areas and minarets.</span></a>
+        <a class="cap-row" href="#buildings"><span class="rn" data-i18n="svc.n18">Steel Frame Buildings</span><span class="rd" data-i18n="svc.d18">Light gauge steel frames, clad and finished.</span></a>
+      </div>
       <div class="cap-group reveal">
         <h4 data-i18n="svc.grpA">Flooring Systems</h4>
         <div class="cap-row"><span class="rn" data-i18n="svc.n1">Concrete Flooring</span><span class="rd" data-i18n="svc.d1">Slabs, screeds, and power-floated finishes.</span></div>
@@ -1063,10 +1166,13 @@
       <span class="kicker" data-i18n="pf.kicker">Selected works</span>
       <h2 data-i18n="pf.h2">A <em>portfolio</em> of precision</h2>
       <div class="rule"></div>
-      <p data-i18n="pf.p">Concrete, structural, and finishing works delivered for leading industrial and commercial clients across the Emirates.</p>
+      <p data-i18n="pf.p">Buildings, concrete, structural, and finishing works delivered for leading industrial and commercial clients across the Emirates.</p>
     </div>
     <div class="gallery-filters reveal">
-      <button class="gf active" data-cat="concrete" data-i18n="f.concrete">Concrete Flooring</button>
+      <button class="gf active" data-cat="facility" data-i18n="f.facility">Facility Buildings</button>
+      <button class="gf" data-cat="residential" data-i18n="f.residential">Residential Buildings</button>
+      <button class="gf" data-cat="mosque" data-i18n="f.mosque">Mosques</button>
+      <button class="gf" data-cat="concrete" data-i18n="f.concrete">Concrete Flooring</button>
       <button class="gf" data-cat="resin" data-i18n="f.resin">Resin &amp; Ucrete</button>
       <button class="gf" data-cat="waterproof" data-i18n="f.waterproof">Waterproofing</button>
       <button class="gf" data-cat="machinery" data-i18n="f.machinery">Machinery Foundation</button>
@@ -1079,6 +1185,33 @@
       <button class="gf" data-cat="roads" data-i18n="f.roads">Road Works</button>
     </div>
     <div class="gallery">
+      <figure data-cat="facility"><img src="images/buildings/facility-01.jpg" alt="Two-storey facility building with red steel dummy columns" loading="lazy"><figcaption><span class="ct" data-i18n="f.facility">Facility Buildings</span><span class="cn" data-i18n="pf.b1">Facility Building</span></figcaption></figure>
+      <figure data-cat="facility"><img src="images/buildings/facility-02.jpg" alt="Facility building with black dummy columns and full-height glazing" loading="lazy"><figcaption><span class="ct" data-i18n="f.facility">Facility Buildings</span><span class="cn" data-i18n="pf.b2">Dummy Columns &amp; Glazing</span></figcaption></figure>
+      <figure data-cat="facility"><img src="images/buildings/facility-05.jpg" alt="Glazed entrance lobby inside a facility building" loading="lazy"><figcaption><span class="ct" data-i18n="f.facility">Facility Buildings</span><span class="cn" data-i18n="pf.b3">Glazed Entrance Lobby</span></figcaption></figure>
+      <figure data-cat="facility"><img src="images/buildings/facility-09.jpg" alt="Covered walkway between two facility buildings" loading="lazy"><figcaption><span class="ct" data-i18n="f.facility">Facility Buildings</span><span class="cn" data-i18n="pf.b4">Covered Walkway</span></figcaption></figure>
+      <figure data-cat="facility"><img src="images/buildings/facility-03.jpg" alt="Row of facility buildings seen from the road" loading="lazy"><figcaption><span class="ct" data-i18n="f.facility">Facility Buildings</span><span class="cn" data-i18n="pf.b5">Facility Block Frontage</span></figcaption></figure>
+      <figure data-cat="facility"><img src="images/buildings/facility-04.jpg" alt="Panel-clad facility building with dummy columns and palms" loading="lazy"><figcaption><span class="ct" data-i18n="f.facility">Facility Buildings</span><span class="cn" data-i18n="pf.b6">Dummy Column Facade</span></figcaption></figure>
+      <figure data-cat="facility"><img src="images/buildings/facility-06.jpg" alt="Glazed entrance doors of a facility hall" loading="lazy"><figcaption><span class="ct" data-i18n="f.facility">Facility Buildings</span><span class="cn" data-i18n="pf.b7">Entrance Hall Glazing</span></figcaption></figure>
+      <figure data-cat="facility"><img src="images/buildings/facility-10.jpg" alt="Landscaped court between facility buildings" loading="lazy"><figcaption><span class="ct" data-i18n="f.facility">Facility Buildings</span><span class="cn" data-i18n="pf.b8">Landscaped Court</span></figcaption></figure>
+      <figure data-cat="facility"><img src="images/buildings/facility-11.jpg" alt="Red steel entrance canopies facing a courtyard" loading="lazy"><figcaption><span class="ct" data-i18n="f.facility">Facility Buildings</span><span class="cn" data-i18n="pf.b9">Entrance Canopies</span></figcaption></figure>
+      <figure data-cat="facility"><img src="images/buildings/facility-07.jpg" alt="Two-storey facility block with red steel frame" loading="lazy"><figcaption><span class="ct" data-i18n="f.facility">Facility Buildings</span><span class="cn" data-i18n="pf.b10">Two-Storey Facility Block</span></figcaption></figure>
+      <figure data-cat="facility"><img src="images/buildings/facility-08.jpg" alt="Side elevation with red dummy columns" loading="lazy"><figcaption><span class="ct" data-i18n="f.facility">Facility Buildings</span><span class="cn" data-i18n="pf.b11">Side Elevation</span></figcaption></figure>
+      <figure data-cat="facility"><img src="images/buildings/facility-12.jpg" alt="Walkway lined with red steel canopies" loading="lazy"><figcaption><span class="ct" data-i18n="f.facility">Facility Buildings</span><span class="cn" data-i18n="pf.b12">Canopy Walkway</span></figcaption></figure>
+      <figure data-cat="facility"><img src="images/buildings/facility-13.jpg" alt="Steel canopy with tie rods over glazing" loading="lazy"><figcaption><span class="ct" data-i18n="f.facility">Facility Buildings</span><span class="cn" data-i18n="pf.b13">Canopy Detail</span></figcaption></figure>
+      <figure data-cat="facility"><img src="images/buildings/facility-14.jpg" alt="Black steel dummy column and canopy close up" loading="lazy"><figcaption><span class="ct" data-i18n="f.facility">Facility Buildings</span><span class="cn" data-i18n="pf.b14">Dummy Column Detail</span></figcaption></figure>
+      <figure data-cat="facility"><img src="images/buildings/facility-15.jpg" alt="Insulated panel facility buildings on site" loading="lazy"><figcaption><span class="ct" data-i18n="f.facility">Facility Buildings</span><span class="cn" data-i18n="pf.b15">Insulated Panel Buildings</span></figcaption></figure>
+      <figure data-cat="facility"><img src="images/buildings/facility-16.jpg" alt="Facility building with panel envelope nearing completion" loading="lazy"><figcaption><span class="ct" data-i18n="f.facility">Facility Buildings</span><span class="cn" data-i18n="pf.b16">Panel Envelope</span></figcaption></figure>
+      <figure data-cat="residential"><img src="images/buildings/residential-01.jpg" alt="Contemporary G+2 villa with stone cladding and full-height glazing" loading="lazy"><figcaption><span class="ct" data-i18n="f.residential">Residential Buildings</span><span class="cn" data-i18n="pf.r1">G+2 Villa</span></figcaption></figure>
+      <figure data-cat="residential"><img src="images/buildings/residential-02.jpg" alt="G+2 residential building with balconies" loading="lazy"><figcaption><span class="ct" data-i18n="f.residential">Residential Buildings</span><span class="cn" data-i18n="pf.r2">G+2 Residential Building</span></figcaption></figure>
+      <figure data-cat="residential"><img src="images/buildings/steel-frame-3.jpg" alt="G+4 residential building with cladding complete" loading="lazy"><figcaption><span class="ct" data-i18n="f.residential">Residential Buildings</span><span class="cn" data-i18n="pf.r3">G+4 Residential Building</span></figcaption></figure>
+      <figure data-cat="residential"><img src="images/buildings/steel-frame-1.jpg" alt="Light gauge steel frame of a G+4 residential building" loading="lazy"><figcaption><span class="ct" data-i18n="f.residential">Residential Buildings</span><span class="cn" data-i18n="pf.r4">Light Gauge Steel Frame</span></figcaption></figure>
+      <figure data-cat="residential"><img src="images/buildings/steel-frame-2.jpg" alt="Steel frame with stair core" loading="lazy"><figcaption><span class="ct" data-i18n="f.residential">Residential Buildings</span><span class="cn" data-i18n="pf.r5">Frame &amp; Stair Core</span></figcaption></figure>
+      <figure data-cat="residential"><img src="images/buildings/steel-frame-4.jpg" alt="Cladding going onto a steel frame building" loading="lazy"><figcaption><span class="ct" data-i18n="f.residential">Residential Buildings</span><span class="cn" data-i18n="pf.r6">Cladding in Progress</span></figcaption></figure>
+      <figure data-cat="residential"><img src="images/buildings/residential-03.jpg" alt="G+1 precast villas with boundary wall posts being set" loading="lazy"><figcaption><span class="ct" data-i18n="f.residential">Residential Buildings</span><span class="cn" data-i18n="pf.r7">G+1 Precast Villas</span></figcaption></figure>
+      <figure data-cat="residential"><img src="images/buildings/interior-01.jpg" alt="Finished bedroom with fitted joinery" loading="lazy"><figcaption><span class="ct" data-i18n="f.residential">Residential Buildings</span><span class="cn" data-i18n="pf.r8">Bedroom Interior</span></figcaption></figure>
+      <figure data-cat="residential"><img src="images/buildings/interior-02.jpg" alt="Living room with stone feature wall and cove lighting" loading="lazy"><figcaption><span class="ct" data-i18n="f.residential">Residential Buildings</span><span class="cn" data-i18n="pf.r9">Living Room Interior</span></figcaption></figure>
+      <figure data-cat="residential"><img src="images/buildings/interior-03.jpg" alt="Timber media wall with fitted shelving" loading="lazy"><figcaption><span class="ct" data-i18n="f.residential">Residential Buildings</span><span class="cn" data-i18n="pf.r10">Media Wall Joinery</span></figcaption></figure>
+      <figure class="board" data-cat="mosque"><img src="images/buildings/mosque-board.jpg" alt="Desert Park Mosque: exterior perspectives, elevations and interior views" loading="lazy"><figcaption><span class="ct" data-i18n="f.mosque">Mosques</span><span class="cn" data-i18n="pf.m1">Desert Park Mosque</span></figcaption></figure>
       <figure class="wide" data-cat="concrete"><img src="images/portfolio/concrete-1.jpg" alt="Power-floated concrete slab" loading="lazy"><figcaption><span class="ct" data-i18n="f.concrete">Concrete Flooring</span><span class="cn" data-i18n="pf.c1">Power-Floated Slab</span></figcaption></figure>
       <figure data-cat="concrete"><img src="images/portfolio/concrete-2.jpg" alt="Cured concrete floor" loading="lazy"><figcaption><span class="ct" data-i18n="f.concrete">Concrete Flooring</span><span class="cn" data-i18n="pf.c2">Cured Floor</span></figcaption></figure>
       <figure data-cat="concrete"><img src="images/portfolio/concrete-3.jpg" alt="Poured concrete bay" loading="lazy"><figcaption><span class="ct" data-i18n="f.concrete">Concrete Flooring</span><span class="cn" data-i18n="pf.c3">Poured Bay</span></figcaption></figure>
@@ -1160,7 +1293,7 @@
 
 <!-- CTA -->
 <section class="cta">
-  <div class="cta-media"><img src="images/portfolio/concrete-4.jpg" alt="Al Jouhari industrial flooring project"></div>
+  <div class="cta-media"><img src="images/buildings/facility-03.jpg" alt="Al Jouhari facility buildings" loading="lazy"></div>
   <div class="cta-inner reveal">
     <span class="kicker" data-i18n="cta.kicker">Begin the conversation</span>
     <h2 style="margin-top:20px" data-i18n="cta.h2">Let us build something <em>enduring.</em></h2>
@@ -1197,7 +1330,7 @@
       <div class="fld"><label data-i18n="fm.name">Full name</label><input id="f-name" required placeholder="Your name" data-i18n-ph="fm.name.ph"></div>
       <div class="fld"><label data-i18n="fm.contact">Phone or email</label><input id="f-contact" required placeholder="How we may reach you" data-i18n-ph="fm.contact.ph"></div>
       <div class="fld"><label data-i18n="fm.service">Service required</label>
-        <select id="f-service"><option data-i18n="fm.o1">Concrete flooring</option><option data-i18n="fm.o2">Epoxy &amp; resin flooring</option><option data-i18n="fm.o3">Steel &amp; structure</option><option data-i18n="fm.o4">Curbstone &amp; paving</option><option data-i18n="fm.o5">Fit-out &amp; finishing</option><option data-i18n="fm.o6">Plumbing &amp; MEP</option><option data-svc="pools" data-i18n="fm.o8">Swimming pools</option><option data-svc="interiors" data-i18n="fm.o9">Kitchens &amp; wardrobes</option><option data-svc="doors" data-i18n="fm.o10">Doors &amp; cladding</option><option data-i18n="fm.o7">Other</option></select>
+        <select id="f-service"><option data-svc="facility" data-i18n="fm.o11">Facility buildings</option><option data-svc="residential" data-i18n="fm.o12">Villas &amp; residences</option><option data-i18n="fm.o1">Concrete flooring</option><option data-i18n="fm.o2">Epoxy &amp; resin flooring</option><option data-i18n="fm.o3">Steel &amp; structure</option><option data-i18n="fm.o4">Curbstone &amp; paving</option><option data-i18n="fm.o5">Fit-out &amp; finishing</option><option data-i18n="fm.o6">Plumbing &amp; MEP</option><option data-svc="pools" data-i18n="fm.o8">Swimming pools</option><option data-svc="interiors" data-i18n="fm.o9">Kitchens &amp; wardrobes</option><option data-svc="doors" data-i18n="fm.o10">Doors &amp; cladding</option><option data-i18n="fm.o7">Other</option></select>
       </div>
       <div class="fld"><label data-i18n="fm.details">Project details</label><textarea id="f-details" placeholder="Tell us about the site and scope" data-i18n-ph="fm.details.ph"></textarea></div>
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;opacity:0">
@@ -1217,7 +1350,7 @@
       </div>
       <div>
         <h5 data-i18n="ft.navigate">Navigate</h5>
-        <ul><li><a href="#intro" data-i18n="nav.about">About</a></li><li><a href="#services" data-i18n="nav.expertise">Expertise</a></li><li><a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a></li><li><a href="#clients" data-i18n="nav.clients">Clients</a></li></ul>
+        <ul><li><a href="#intro" data-i18n="nav.about">About</a></li><li><a href="#buildings" data-i18n="nav.buildings">Buildings</a></li><li><a href="#services" data-i18n="nav.expertise">Expertise</a></li><li><a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a></li><li><a href="#clients" data-i18n="nav.clients">Clients</a></li></ul>
       </div>
       <div>
         <h5 data-i18n="nav.collections">Collections</h5>
@@ -1225,7 +1358,7 @@
       </div>
       <div>
         <h5 data-i18n="ft.expertise">Expertise</h5>
-        <ul><li><a href="#services" data-i18n="ft.e1">Concrete &amp; Epoxy</a></li><li><a href="#services" data-i18n="ft.e2">Steel &amp; Structure</a></li><li><a href="#services" data-i18n="ft.e3">Fit-out &amp; Finishing</a></li><li><a href="#services" data-i18n="ft.e4">MEP &amp; Plumbing</a></li></ul>
+        <ul><li><a href="#buildings" data-i18n="ft.e5">Facility Buildings</a></li><li><a href="#buildings" data-i18n="ft.e6">Villas &amp; Residences</a></li><li><a href="#services" data-i18n="ft.e1">Concrete &amp; Epoxy</a></li><li><a href="#services" data-i18n="ft.e2">Steel &amp; Structure</a></li><li><a href="#services" data-i18n="ft.e3">Fit-out &amp; Finishing</a></li><li><a href="#services" data-i18n="ft.e4">MEP &amp; Plumbing</a></li></ul>
       </div>
       <div>
         <h5 data-i18n="ft.contact">Contact</h5>
@@ -1234,7 +1367,7 @@
     </div>
     <div class="foot-bottom">
       <span data-i18n="foot.copy">© 2026 Al Jouhari Technical Services L.L.C</span>
-      <span data-i18n="foot.tag">Concrete · Steel · Pools · Interiors</span>
+      <span data-i18n="foot.tag">Buildings · Concrete · Steel · Pools · Interiors</span>
     </div>
   </div>
 </footer>
@@ -1405,6 +1538,14 @@
     });
   });
 
+  // "View ... projects" links open the portfolio on the matching tab.
+  document.querySelectorAll('[data-pf]').forEach(function(a){
+    a.addEventListener('click', function(){
+      var b = document.querySelector('.gallery-filters .gf[data-cat="' + a.getAttribute('data-pf') + '"]');
+      if(b){ applyFilter(b); restartCycle(); }
+    });
+  });
+
   // Establish the initial filtered state to match the active tab (no animation).
   (function initFilter(){
     var active = document.querySelector('.gallery-filters .gf.active') || filters[0];
@@ -1441,11 +1582,11 @@
   /* ---------- LANGUAGE (EN / AR + RTL) ---------- */
   var I18N = {
     'brand.small':'خدمات فنية ذ.م.م',
-    'nav.about':'عن الشركة','nav.collections':'المجموعات','nav.expertise':'خبراتنا','nav.portfolio':'أعمالنا','nav.clients':'عملاؤنا','nav.contact':'تواصل معنا','nav.cta':'اطلب استشارة',
+    'nav.about':'عن الشركة','nav.buildings':'المباني','nav.collections':'المجموعات','nav.expertise':'خبراتنا','nav.portfolio':'أعمالنا','nav.clients':'عملاؤنا','nav.contact':'تواصل معنا','nav.cta':'اطلب استشارة',
     'hero.kicker':'دبي · الإمارات العربية المتحدة · تأسست عام ١٩٩٩',
     'hero.title':'حيث يلتقي البناء<br>بـ<em>الإتقان.</em>',
-    'hero.p':'ربع قرن من الخبرة الفنية وخبرة بناء المباني في مختلف أنحاء الإمارات، من الأرضيات الصناعية والهياكل المعدنية إلى المسابح الخاصة والمطابخ وغرف الملابس المصمّمة حسب الطلب.',
-    'hero.view':'استكشف المجموعات','hero.s1':'فلل G+2','hero.s2':'مساكن G+3','hero.s3':'تاون هاوس G+3','hero.start':'ابدأ مشروعاً','hero.scroll':'اسحب للأسفل',
+    'hero.p':'ربع قرن من الخبرة الفنية وخبرة بناء المباني في مختلف أنحاء الإمارات، من مباني المرافق والفلل والمباني السكنية إلى الأرضيات الصناعية والمسابح الخاصة والتصاميم الداخلية حسب الطلب.',
+    'hero.view':'استكشف المجموعات','hero.s1':'فلل G+2','hero.s2':'مساكن G+3','hero.s3':'تاون هاوس G+3','hero.s4':'مباني المرافق','hero.start':'ابدأ مشروعاً','hero.scroll':'اسحب للأسفل',
     'intro.badge':'سنوات من<br>الحرفية',
     'intro.kicker':'بيت الجوهري',
     'intro.h2':'حرفيّون متفانون، <em>كل التخصصات</em> تحت سقف واحد.',
@@ -1477,7 +1618,7 @@
     'svc.n14':'الأبواب والتكسيات','svc.d14':'أبواب مداخل مع ألواح جدارية متناسقة.',
     'pf.kicker':'أعمال مختارة',
     'pf.h2':'<em>معرض</em> من الإتقان',
-    'pf.p':'أعمال خرسانية وإنشائية وتشطيبات نُفّذت لعملاء صناعيين وتجاريين رائدين في مختلف أنحاء الإمارات.',
+    'pf.p':'مبانٍ وأعمال خرسانية وإنشائية وتشطيبات نُفّذت لعملاء صناعيين وتجاريين رائدين في مختلف أنحاء الإمارات.',
     'f.concrete':'أرضيات خرسانية','f.resin':'راتنج ويوكريت','f.waterproof':'العزل المائي','f.machinery':'قواعد المعدات','f.shed':'هناجر معدنية','f.staircase':'أعمال الدرج','f.aluminium':'ألمنيوم ورخام','f.walls':'الأسوار','f.drainage':'أنظمة الصرف','f.structural':'الأعمال الإنشائية','f.roads':'أعمال الطرق',
     'pf.c1':'بلاطة ممكننة','pf.c2':'أرضية معالجة','pf.c3':'صبّة أرضية','pf.c4':'تشطيب مستوٍ','pf.c5':'تفصيل البلاطة','pf.c6':'صبّ بالموقع','pf.c7':'صبّ البلاطة · فيديو',
     'pf.c8':'أرضية يوكريت','pf.c9':'طبقة سلسة','pf.c10':'منطقة يوكريت','pf.c11':'تشطيب فلوكريت','pf.c12':'تسليم راتنجي','pf.c13':'حافة مقوّسة','pf.c14':'صبّ الراتنج · فيديو',
@@ -1505,7 +1646,25 @@
     'ft.about':'خدمات فنية وخدمات بناء مبانٍ شاملة في مختلف أنحاء الإمارات العربية المتحدة. كل التخصصات، فريق واحد متفانٍ، ومعيار واحد للحرفية.',
     'ft.navigate':'تصفّح','ft.expertise':'الخبرات','ft.contact':'تواصل',
     'ft.e1':'خرسانة وإيبوكسي','ft.e2':'حديد وهياكل','ft.e3':'تجهيز وتشطيب','ft.e4':'كهروميكانيك وسباكة',
-    'foot.copy':'© ٢٠٢٦ الجوهري للخدمات الفنية ذ.م.م','foot.tag':'خرسانة · حديد · مسابح · تصميم داخلي',
+    'foot.copy':'© ٢٠٢٦ الجوهري للخدمات الفنية ذ.م.م','foot.tag':'مبانٍ · خرسانة · حديد · مسابح · تصميم داخلي',
+    /* buildings */
+    'bl.kicker':'ما نبنيه','bl.h2':'مبانٍ نسلّمها <em>مكتملة.</em>',
+    'bl.p':'إلى جانب التخصصات المنفردة، ننفّذ مبانيَ كاملة: مباني المرافق التي يعتمد عليها الموقع والمساكن التي يعيش فيها الناس، من الأساسات إلى التسليم.',
+    'bf.k':'مباني المرافق','bf.h3':'المباني التي <em>يقوم عليها الموقع.</em>',
+    'bf.p':'مباني المطابخ وصالات الطعام والمغاسل والصالات الرياضية والسوبرماركت، ننفّذها منشآتٍ متكاملة: هيكل معدني وغلاف من الألواح المعزولة، وأعمدة ديكورية ومظلات، وزجاج وأرضيات وأعمال كهروميكانيكية.',
+    'bf.l1':'المطابخ','bf.l2':'صالات الطعام','bf.l3':'المغاسل','bf.l4':'الصالات الرياضية','bf.l5':'السوبرماركت','bf.l6':'المساجد','bf.btn':'شاهد مشاريع المرافق',
+    'br.k':'الفلل والمباني السكنية','br.h3':'مساكن من <em>G+1 إلى G+4.</em>',
+    'br.p':'فلل خاصة ومبانٍ سكنية بالخرسانة المسلحة والخرسانة سابقة الصب والهياكل الفولاذية الخفيفة، بتشطيب كامل من الداخل والخارج، من الهيكل إلى أعمال النجارة.',
+    'br.l1':'فلل G+1','br.l2':'فلل G+2','br.l3':'مبانٍ سكنية G+2','br.l4':'مساكن G+3','br.l5':'مبانٍ سكنية G+4','br.l6':'التشطيبات الداخلية','br.btn':'شاهد المشاريع السكنية',
+    'svc.grpE':'المباني',
+    'svc.n15':'مباني المرافق','svc.d15':'مطابخ وصالات طعام ومغاسل وصالات رياضية وسوبرماركت.',
+    'svc.n16':'الفلل والمباني السكنية','svc.d16':'مساكن ومبانٍ سكنية من G+1 إلى G+4.',
+    'svc.n17':'المساجد','svc.d17':'مصليات وأماكن وضوء ومآذن.',
+    'svc.n18':'مباني الهياكل الفولاذية','svc.d18':'هياكل فولاذية خفيفة مع التكسية والتشطيب.',
+    'f.facility':'مباني المرافق','f.residential':'المباني السكنية','f.mosque':'المساجد',
+    'pf.b1':'مبنى مرافق','pf.b2':'أعمدة ديكورية وزجاج','pf.b3':'ردهة مدخل زجاجية','pf.b4':'ممر مغطّى','pf.b5':'واجهة مباني المرافق','pf.b6':'واجهة بأعمدة ديكورية','pf.b7':'زجاج صالة المدخل','pf.b8':'ساحة منسّقة','pf.b9':'مظلات المداخل','pf.b10':'مبنى مرافق من طابقين','pf.b11':'واجهة جانبية','pf.b12':'ممر المظلات','pf.b13':'تفصيل المظلة','pf.b14':'تفصيل العمود الديكوري','pf.b15':'مبانٍ بألواح معزولة','pf.b16':'غلاف الألواح',
+    'pf.r1':'فيلا G+2','pf.r2':'مبنى سكني G+2','pf.r3':'مبنى سكني G+4','pf.r4':'هيكل فولاذي خفيف','pf.r5':'الهيكل وبيت الدرج','pf.r6':'تكسية قيد التنفيذ','pf.r7':'فلل G+1 سابقة الصب','pf.r8':'تصميم داخلي لغرفة نوم','pf.r9':'تصميم داخلي لغرفة المعيشة','pf.r10':'جدار تلفاز خشبي','pf.m1':'مسجد ديزرت بارك',
+    'fm.o11':'مباني المرافق','fm.o12':'الفلل والمباني السكنية','ft.e5':'مباني المرافق','ft.e6':'الفلل والمباني السكنية',
     /* collections */
     'co.kicker':'السكني والتصميم الداخلي','co.h2':'عيشٌ <em>راقٍ.</em>',
     'co.p':'الأيدي ذاتها التي تصبّ الأرضيات الصناعية تصنع أيضاً المساحات التي يعود إليها الناس: مسابح خاصة، ومطابخ وغرف ملابس مصمّمة حسب الطلب، وأبواب مداخل مع تكسيات جدران متناسقة.',
