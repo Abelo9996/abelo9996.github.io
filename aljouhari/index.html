@@ -770,7 +770,7 @@
   .bld-sub{display:block;margin-top:14px;font-size:10.5px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.8)}
   .bld-list{list-style:none;display:flex;flex-wrap:wrap;gap:4px 0;margin-top:22px;max-width:780px}
   .bld-list li{display:flex;align-items:center;font-size:15px;color:rgba(255,255,255,.94)}
-  .bld-list li + li::before{content:"/";margin:0 12px;color:rgba(255,255,255,.4)}
+  .bld-list li:not(:last-child)::after{content:"/";margin:0 12px;color:rgba(255,255,255,.4)}
   .bld-in p{margin-top:14px;max-width:520px;color:rgba(255,255,255,.72);font-size:14.5px;font-weight:300;line-height:1.7}
   .bld-acts{display:flex;align-items:center;flex-wrap:wrap;gap:16px 26px;margin-top:28px}
   .bld-link{display:inline-flex;align-items:center;gap:10px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.6);font-size:10.5px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:#fff}
@@ -880,7 +880,7 @@
     .bld-scroll{margin-top:38px}
     .bld-line{height:40px}
     .bld-list li{font-size:14px}
-    .bld-list li + li::before{margin:0 9px}
+    .bld-list li:not(:last-child)::after{margin:0 9px}
     .pf-cap{padding:14px 14px 16px}
     .pf-t{font-size:14.5px}
     .gallery-filters{gap:0 22px;margin-bottom:34px}
@@ -888,6 +888,25 @@
   }
   @media(prefers-reduced-motion:reduce){
     .pf-card img,.bld-link i{transition:none}
+  }
+
+  /* Presentation boards (mosque) run the full row, uncropped */
+  .gallery figure.board,.gallery figure.board.span{grid-column:1/-1;aspect-ratio:3/2;background:#fff}
+  .gallery figure.board img{object-fit:contain}
+  .gallery figure.board:hover img{transform:none}
+  .gallery figure.board figcaption{display:none}
+  /* Phones: copy sits higher on the photo, so the shade starts earlier */
+  @media(max-width:860px){
+    .hero-media::after,html[dir="rtl"] .hero-media::after{background:linear-gradient(180deg,rgba(10,10,9,.58) 0%,rgba(10,10,9,.14) 20%,rgba(10,10,9,0) 36%,rgba(10,10,9,.5) 56%,rgba(10,10,9,.82) 100%)}
+    .bld-bg::after,html[dir="rtl"] .bld-bg::after{background:linear-gradient(180deg,rgba(10,10,9,.3) 0%,rgba(10,10,9,0) 22%,rgba(10,10,9,.16) 36%,rgba(10,10,9,.74) 58%,rgba(10,10,9,.9) 100%)}
+  }
+  @media(min-width:561px) and (max-width:860px){
+    .gallery figure.span{grid-column:span 2;aspect-ratio:16/9}
+  }
+  /* Three-column grid: wide lead tiles keep the last row full */
+  @media(min-width:861px){
+    .gallery figure.lead{grid-column:span 2;aspect-ratio:auto;min-height:0}
+    .gallery figure.lead img,.gallery figure.lead video{position:absolute;inset:0}
   }
 </style>
 </head>
@@ -1631,11 +1650,16 @@
   var STAGGER = 45, OUT_MS = 330, CYCLE_MS = 4800;
   var curFilter = 0, cycleTimer = null, hovering = false, inView = false;
 
-  // In the two-column phone grid an odd count leaves a hole; the last tile spans the row instead.
+  // Keep the last row full: in the two-column phone grid the last tile spans the row;
+  // in the three-column grid one or two wide lead tiles absorb the remainder.
   function markSpan(){
     var shown = Array.prototype.filter.call(itemsG, function(f){ return !f.classList.contains('hide'); });
-    itemsG.forEach(function(f){ f.classList.remove('span'); });
-    if(shown.length % 2) shown[shown.length - 1].classList.add('span');
+    itemsG.forEach(function(f){ f.classList.remove('span'); f.classList.remove('lead'); });
+    var n = shown.length;
+    if(n % 2) shown[n - 1].classList.add('span');
+    if(n < 2 || shown.some(function(f){ return f.classList.contains('board'); })) return;
+    if(n % 3 === 2){ shown[0].classList.add('lead'); }
+    else if(n % 3 === 1){ shown[0].classList.add('lead'); shown[Math.min(6, n - 1)].classList.add('lead'); }
   }
 
   function applyFilter(btn){
