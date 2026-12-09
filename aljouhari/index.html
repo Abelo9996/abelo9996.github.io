@@ -1389,7 +1389,14 @@
       <figure data-cat="facility"><img src="images/buildings/facility-14.jpg" alt="Black steel dummy column and canopy close up" loading="lazy"><figcaption><span class="ct" data-i18n="f.facility">Facility Buildings</span><span class="cn" data-i18n="pf.b14">Dummy Column Detail</span></figcaption></figure>
       <figure data-cat="residential"><img src="images/buildings/residential-02.jpg" alt="G+2 residential building with balconies" loading="lazy"><figcaption><span class="ct" data-i18n="f.residential">Residential Buildings</span><span class="cn" data-i18n="pf.r2">G+2 Residential Building</span></figcaption></figure>
       <figure data-cat="residential"><img src="images/buildings/residential-01.jpg" alt="Contemporary G+2 villa with stone cladding and full-height glazing" loading="lazy"><figcaption><span class="ct" data-i18n="f.residential">Residential Buildings</span><span class="cn" data-i18n="pf.r1">G+2 Villa</span></figcaption></figure>
-      <figure class="board" data-cat="mosque"><img src="images/buildings/mosque-board.jpg" alt="Desert Park Mosque: exterior perspectives, elevations and interior views" loading="lazy"><figcaption><span class="ct" data-i18n="f.mosque">Mosques</span><span class="cn" data-i18n="pf.m1">Desert Park Mosque</span></figcaption></figure>
+      <figure data-cat="mosque"><img src="images/buildings/mosque-01.jpg" alt="Desert Park Mosque, front left view" loading="lazy"><figcaption><span class="ct" data-i18n="f.mosque">Mosques</span><span class="cn" data-i18n="pf.m1">Desert Park Mosque</span></figcaption></figure>
+      <figure data-cat="mosque" data-wide><img src="images/buildings/mosque-04.jpg" alt="Desert Park Mosque, side elevation with windows" loading="lazy"><figcaption><span class="ct" data-i18n="f.mosque">Mosques</span><span class="cn" data-i18n="pf.m4">Side Elevation</span></figcaption></figure>
+      <figure data-cat="mosque"><img src="images/buildings/mosque-02.jpg" alt="Desert Park Mosque, entrance and minaret" loading="lazy"><figcaption><span class="ct" data-i18n="f.mosque">Mosques</span><span class="cn" data-i18n="pf.m2">Entrance &amp; Minaret</span></figcaption></figure>
+      <figure data-cat="mosque"><img src="images/buildings/mosque-05.jpg" alt="Desert Park Mosque, minaret side" loading="lazy"><figcaption><span class="ct" data-i18n="f.mosque">Mosques</span><span class="cn" data-i18n="pf.m5">Minaret Side</span></figcaption></figure>
+      <figure data-cat="mosque"><img src="images/buildings/mosque-03.jpg" alt="Desert Park Mosque, rear view" loading="lazy"><figcaption><span class="ct" data-i18n="f.mosque">Mosques</span><span class="cn" data-i18n="pf.m3">Rear View</span></figcaption></figure>
+      <figure data-cat="mosque"><img src="images/buildings/mosque-06.jpg" alt="Desert Park Mosque, prayer hall interior" loading="lazy"><figcaption><span class="ct" data-i18n="f.mosque">Mosques</span><span class="cn" data-i18n="pf.m6">Prayer Hall</span></figcaption></figure>
+      <figure data-cat="mosque"><img src="images/buildings/mosque-07.jpg" alt="Desert Park Mosque, entrance and ablution lobby" loading="lazy"><figcaption><span class="ct" data-i18n="f.mosque">Mosques</span><span class="cn" data-i18n="pf.m7">Entrance &amp; Ablution Lobby</span></figcaption></figure>
+      <figure data-cat="mosque"><img src="images/buildings/mosque-08.jpg" alt="Desert Park Mosque, ablution area" loading="lazy"><figcaption><span class="ct" data-i18n="f.mosque">Mosques</span><span class="cn" data-i18n="pf.m8">Ablution Area</span></figcaption></figure>
       <figure data-cat="flooring"><img src="images/portfolio/concrete-5.jpg" alt="Concrete slab detail" loading="lazy"><figcaption><span class="ct" data-i18n="f.concrete">Concrete Flooring</span><span class="cn" data-i18n="pf.c5">Slab Detail</span></figcaption></figure>
       <figure data-cat="flooring"><img src="images/portfolio/concrete-3.jpg" alt="Poured concrete bay" loading="lazy"><figcaption><span class="ct" data-i18n="f.concrete">Concrete Flooring</span><span class="cn" data-i18n="pf.c3">Poured Bay</span></figcaption></figure>
       <figure class="tall" data-cat="flooring"><img src="images/portfolio/concrete-4.jpg" alt="Level concrete finish" loading="lazy"><figcaption><span class="ct" data-i18n="f.concrete">Concrete Flooring</span><span class="cn" data-i18n="pf.c4">Level Finish</span></figcaption></figure>
@@ -1602,7 +1609,7 @@
     var n = shown.length;
     if(n % 2) shown[n - 1].classList.add('span');
     if(n < 2 || shown.some(function(f){ return f.classList.contains('board'); })) return;
-    if(n % 3 === 2){ shown[0].classList.add('lead'); }
+    if(n % 3 === 2){ (shown.filter(function(f){ return f.hasAttribute('data-wide'); })[0] || shown[0]).classList.add('lead'); }
     else if(n % 3 === 1){ shown[0].classList.add('lead'); shown[Math.min(6, n - 1)].classList.add('lead'); }
   }
 
@@ -1809,7 +1816,7 @@
     'svc.n16':'الفلل والمباني السكنية','svc.d16':'مساكن ومبانٍ سكنية من G+1 إلى G+4.',
     'svc.n17':'المساجد','svc.d17':'مصليات وأماكن وضوء ومآذن.',
     'svc.n18':'مباني الهياكل الفولاذية','svc.d18':'هياكل فولاذية خفيفة مع التكسية والتشطيب.',
-    'f.facility':'مباني المرافق','f.flooring':'أنظمة الأرضيات','f.civil':'الأعمال المدنية','f.finishing':'التشطيبات','f.residential':'المباني السكنية','f.mosque':'المساجد',
+    'f.facility':'مباني المرافق','f.flooring':'أنظمة الأرضيات','pf.m2':'المدخل والمئذنة','pf.m3':'الواجهة الخلفية','pf.m4':'الواجهة الجانبية','pf.m5':'جهة المئذنة','pf.m6':'قاعة الصلاة','pf.m7':'ردهة المدخل والوضوء','pf.m8':'منطقة الوضوء','f.civil':'الأعمال المدنية','f.finishing':'التشطيبات','f.residential':'المباني السكنية','f.mosque':'المساجد',
     'pf.b1':'مبنى مرافق','pf.b2':'أعمدة ديكورية وزجاج','pf.b3':'ردهة مدخل زجاجية','pf.b4':'ممر مغطّى','pf.b5':'واجهة مباني المرافق','pf.b6':'واجهة بأعمدة ديكورية','pf.b7':'زجاج صالة المدخل','pf.b8':'ساحة منسّقة','pf.b9':'مظلات المداخل','pf.b10':'مبنى مرافق من طابقين','pf.b11':'واجهة جانبية','pf.b12':'ممر المظلات','pf.b13':'تفصيل المظلة','pf.b14':'تفصيل العمود الديكوري','pf.b15':'مبانٍ بألواح معزولة','pf.b16':'غلاف الألواح',
     'pf.r1':'فيلا G+2','pf.r2':'مبنى سكني G+2','pf.r3':'مبنى سكني G+4','pf.r4':'هيكل فولاذي خفيف','pf.r5':'الهيكل وبيت الدرج','pf.r6':'تكسية قيد التنفيذ','pf.r7':'فلل G+1 سابقة الصب','pf.r8':'تصميم داخلي لغرفة نوم','pf.r9':'تصميم داخلي لغرفة المعيشة','pf.r10':'جدار تلفاز خشبي','pf.r11':'ردهة المصاعد','pf.r12':'مواقف مغطاة','pf.r13':'ممر','pf.m1':'مسجد ديزرت بارك',
     'fm.o11':'مباني المرافق','fm.o12':'الفلل والمباني السكنية','ft.e5':'مباني المرافق','ft.e6':'الفلل والمباني السكنية',
