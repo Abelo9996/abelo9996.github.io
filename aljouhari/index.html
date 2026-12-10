@@ -910,6 +910,128 @@
     .gallery figure.lead{grid-column:span 2;aspect-ratio:auto;min-height:0}
     .gallery figure.lead img,.gallery figure.lead video{position:absolute;inset:0}
   }
+
+  /* =====================================================================
+     MOTION TRIAL (branch motion-trial): video and movement
+     To remove the trial: delete this block, the "MOTION TRIAL" block at the
+     end of the script, the two <video> tags (hero and CTA), the .hf button
+     in the hero dock, the 'hero.film' entry in I18N and the videos/ folder.
+     Motion rules are scoped to html.mt-on, which the script sets only when
+     the visitor has not asked for reduced motion. Only transform and opacity
+     are animated.
+     ===================================================================== */
+
+  /* Hero film: sits above the photo slides, fades in once it can play */
+  .hero-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease;pointer-events:none}
+  .hero-film.on{opacity:1}
+  /* Film button in the dock. Styled from first paint so the dock never shifts; the script removes it
+     (and sets .no-film) when the film is not used. */
+  .hf{flex:0 0 auto;position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-width:112px;padding:12px 26px;border:0;border-inline-end:1px solid rgba(255,255,255,.12);background:none;color:rgba(255,255,255,.64);font-family:inherit;text-align:start;cursor:pointer;transition:color .3s ease,background .3s ease}
+  .hf:hover,.hf.on{color:#fff}
+  .hf.on{background:rgba(255,255,255,.06)}
+  .hf .hs-k{display:flex;align-items:center;height:16px}
+  .hf .hs-k svg{width:8px;height:8px;fill:currentColor}
+  .hf.on .hs-bar i{animation:hsfill var(--film,15s) linear forwards}
+  @media(max-width:1024px){
+    .hf{min-width:96px;padding:12px 18px}
+  }
+  @media(max-width:860px){
+    .hf{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;min-width:0;padding:10px 16px;border-inline-end:0;border-bottom:1px solid rgba(255,255,255,.12)}
+    .hf .hs-bar{bottom:0}
+    /* the film button is the first child, so the two-column borders shift by one */
+    .hero:not(.no-film) .hero-dock .hs:nth-child(2n){border-inline-end:1px solid rgba(255,255,255,.12)}
+    .hero:not(.no-film) .hero-dock .hs:nth-child(2n+1){border-inline-end:0}
+  }
+  @media(max-width:560px){
+    .hf{padding:9px 14px}
+  }
+
+  /* Closing statement film: fades in over the photo when it starts playing */
+  .cta-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease}
+  .cta-media video.on{opacity:1}
+  .cta.has-film .cta-media::after{background:linear-gradient(180deg,rgba(10,10,9,.66) 0%,rgba(10,10,9,.46) 46%,rgba(10,10,9,.72) 100%)}
+
+  /* Scroll progress hairline */
+  .mt-prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:150;pointer-events:none}
+  .mt-prog i{display:block;height:100%;background:var(--gold-soft);transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+  html[dir="rtl"] .mt-prog i{transform-origin:100% 50%}
+
+  /* Parallax: the script moves these; the scale leaves room to travel */
+  .mt-on .hero-media{will-change:transform}
+  .mt-on .bld-bg img,.mt-on .cta-media img,.mt-on .cta-media video{transform:scale(1.12);will-change:transform}
+  .mt-on .bld-panel .bld-bg{transform:scale(1.07);transition:transform 2.8s cubic-bezier(.2,.7,.2,1)}
+  .mt-on .bld-panel.in .bld-bg{transform:none}
+
+  /* Headings: words rise out of a mask, one after another */
+  .mt-on .mt-w{display:inline-block;overflow:hidden;vertical-align:top;padding:.16em .03em .24em;margin:-.16em -.03em -.24em}
+  .mt-on .mt-w>span{display:inline-block;transform:translateY(125%);transition:transform 1.05s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*55ms)}
+  .mt-on .mt-in .mt-w>span{transform:none}
+  .mt-on .mt-done .mt-w{overflow:visible}
+  .mt-on .mt-done .mt-w>span{transition:none}
+  .mt-on .hero .hero-copy .kicker{text-shadow:0 1px 16px rgba(0,0,0,.45)}
+
+  /* Groups: children rise in sequence */
+  .mt-on .mt-stg>*:not(.mt-split){opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*95ms)}
+  .mt-on .mt-stg.mt-in>*:not(.mt-split){opacity:1;transform:none}
+  .mt-on .pf-cards.reveal{opacity:1;transform:none}
+
+  /* Section rule draws out from the centre */
+  .mt-on .reveal .rule{transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.7,.2,1) .35s}
+  .mt-on .reveal.in .rule{transform:scaleX(1)}
+
+  /* Intro: the main photo is unveiled by a curtain, then the accent and badge arrive */
+  .mt-on .intro-figure.reveal{opacity:1;transform:none}
+  .mt-on .intro-figure::before{content:"";position:absolute;inset:-1px;z-index:0;background:#fff;transform-origin:100% 50%;transition:transform 1.5s cubic-bezier(.7,0,.2,1) .1s}
+  html[dir="rtl"].mt-on .intro-figure::before{transform-origin:0 50%}
+  .mt-on .intro-figure.in::before{transform:scaleX(0)}
+  .mt-on .intro-figure .accent{opacity:0;transform:translateY(36px);transition:opacity 1s ease .75s,transform 1.2s cubic-bezier(.2,.7,.2,1) .75s}
+  .mt-on .intro-figure .yrs{opacity:0;transform:translateY(-22px);transition:opacity .9s ease 1s,transform 1.1s cubic-bezier(.2,.7,.2,1) 1s}
+  .mt-on .intro-figure.in .accent,.mt-on .intro-figure.in .yrs{opacity:1;transform:none}
+
+  /* Buildings and Collections statement: a light runs down the scroll line */
+  .mt-on .bld-line{position:relative;overflow:hidden;background:rgba(255,255,255,.14)}
+  .mt-on .bld-line::after{content:"";position:absolute;left:0;right:0;top:0;height:50%;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.9));transform:translateY(-100%);animation:mtDrop 2.6s cubic-bezier(.6,0,.3,1) infinite}
+  @keyframes mtDrop{to{transform:translateY(200%)}}
+
+  /* Portfolio cards and tiles: hover motion (pointer devices only) */
+  @media(hover:hover){
+    .mt-on .pf-card::before{content:"";position:absolute;left:0;right:0;bottom:0;z-index:2;height:2px;background:var(--gold-soft);transform:scaleX(0);transform-origin:0 50%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+    html[dir="rtl"].mt-on .pf-card::before{transform-origin:100% 50%}
+    .mt-on .pf-card:hover::before{transform:scaleX(1)}
+    .mt-on .pf-card:hover img{transform:scale(1.07)}
+    .mt-on .pf-cap{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+    .mt-on .pf-card:hover .pf-cap{transform:translateY(-6px)}
+    .mt-on .pf-m{display:flex;align-items:center;gap:10px}
+    .mt-on .pf-m::after{content:"\2192";letter-spacing:0;opacity:0;transform:translateX(-8px);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+    html[dir="rtl"].mt-on .pf-m::after{content:"\2190";transform:translateX(8px)}
+    .mt-on .pf-card:hover .pf-m::after{opacity:1;transform:none}
+    .mt-on .gallery figcaption .ct,.mt-on .gallery figcaption .cn{transform:translateY(14px);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+    .mt-on .gallery figcaption .cn{transition-delay:.05s}
+    .mt-on .gallery figure:hover figcaption .ct,.mt-on .gallery figure:hover figcaption .cn,.mt-on .gallery figure.video figcaption .ct,.mt-on .gallery figure.video figcaption .cn{transform:none}
+  }
+
+  /* Client logos: one slow, endless row (the script duplicates the logos) */
+  .mt-on .clients-grid.mt-marquee{display:block;overflow:hidden;direction:ltr;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
+  .mt-track{display:flex;width:max-content;background:var(--bg);animation:mtMarquee 64s linear infinite;will-change:transform} /* own background so the logos' multiply blend still melts their white boxes */
+  .mt-marquee.mt-idle .mt-track{animation-play-state:paused}
+  @media(hover:hover){ .mt-marquee:hover .mt-track{animation-play-state:paused} }
+  .mt-track .client{flex:none;width:clamp(168px,15vw,228px);height:118px;aspect-ratio:auto}
+  .mt-track .client img.logo{max-height:48px;max-width:80%}
+  .mt-track .client.mt-big img.logo{max-height:74px;max-width:90%}
+  @keyframes mtMarquee{to{transform:translate3d(-50%,0,0)}}
+  @media(max-width:560px){
+    .mt-track{animation-duration:48s}
+    .mt-track .client{width:150px;height:100px}
+    .mt-track .client.mt-big img.logo{max-height:60px}
+  }
+
+  /* Reduced motion: no film, no film button, no progress line, everything visible */
+  @media(prefers-reduced-motion:reduce){
+    .hero-film,.cta-media video,.hf,.mt-prog{display:none!important}
+    .mt-w>span,.mt-stg>*,.intro-figure .accent,.intro-figure .yrs,.reveal .rule{opacity:1!important;transform:none!important}
+    .intro-figure::before{display:none!important}
+  }
+  /* ===================== END MOTION TRIAL (styles) ===================== */
 </style>
 </head>
 <body>
@@ -955,6 +1077,8 @@
     <img src="images/hero/dubai-g3-residences.jpg" alt="G+3 residences with roof terraces and the Downtown Dubai skyline" loading="lazy">
     <img src="images/hero/dubai-g3-townhouses.jpg" alt="G+3 townhouses with roof pergolas in Dubai" loading="lazy">
     <img src="images/hero/facility-building.jpg" alt="Two-storey facility building with red steel dummy columns and canopies" loading="lazy">
+    <!-- MOTION TRIAL: hero film (the script sets the source after the page has loaded) -->
+    <video class="hero-film" muted loop playsinline preload="none" poster="images/hero/dubai-g2-villa.jpg" aria-hidden="true" tabindex="-1" data-src="videos/hero-dubai-villas.mp4" data-src-phone="videos/hero-dubai-villas-phone.mp4"></video>
   </div>
   <div class="wrap hero-foot">
     <div class="hero-copy">
@@ -962,6 +1086,8 @@
       <h1 data-i18n="hero.title">Where structure meets <em>craft.</em></h1>
     </div>
     <div class="hero-dock" role="tablist" aria-label="Featured">
+      <!-- MOTION TRIAL: film button (removed by the script when the film is not used) -->
+      <button class="hf" type="button" aria-label="Play the film"><span class="hs-k" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span><span class="hs-l" data-i18n="hero.film">Dubai</span><span class="hs-bar"><i></i></span></button>
       <button class="hs on" type="button" aria-label="G+2 Villas"><span class="hs-k" aria-hidden="true">01</span><span class="hs-l" data-i18n="hero.s1">G+2 Villas</span><span class="hs-bar"><i></i></span></button>
       <button class="hs" type="button" aria-label="G+3 Residences"><span class="hs-k" aria-hidden="true">02</span><span class="hs-l" data-i18n="hero.s2">G+3 Residences</span><span class="hs-bar"><i></i></span></button>
       <button class="hs" type="button" aria-label="G+3 Townhouses"><span class="hs-k" aria-hidden="true">03</span><span class="hs-l" data-i18n="hero.s3">G+3 Townhouses</span><span class="hs-bar"><i></i></span></button>
@@ -1443,7 +1569,7 @@
 
 <!-- CTA -->
 <section class="cta">
-  <div class="cta-media"><img src="images/buildings/facility-03.jpg" alt="Al Jouhari facility buildings" loading="lazy"></div>
+  <div class="cta-media"><img src="images/buildings/facility-03.jpg" alt="Al Jouhari facility buildings" loading="lazy"><!-- MOTION TRIAL: closing film --><video class="cta-film" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="videos/dubai-skyline-sunset.mp4"></video></div>
   <div class="cta-inner reveal">
     <span class="kicker" data-i18n="cta.kicker">Begin the conversation</span>
     <h2 style="margin-top:20px" data-i18n="cta.h2">Let us build something <em>enduring.</em></h2>
@@ -1746,7 +1872,7 @@
     'hero.kicker':'دبي · الإمارات العربية المتحدة · تأسست عام ١٩٩٩',
     'hero.title':'حيث يلتقي البناء بـ<em>الإتقان.</em>',
     'hero.p':'ربع قرن من الخبرة الفنية وخبرة بناء المباني في مختلف أنحاء الإمارات، من مباني المرافق والفلل والمباني السكنية إلى الأرضيات الصناعية والمسابح الخاصة والتصاميم الداخلية حسب الطلب.',
-    'hero.view':'استكشف المجموعات','hero.s1':'فلل G+2','hero.s2':'مساكن G+3','hero.s3':'تاون هاوس G+3','hero.s4':'مباني المرافق','hero.start':'ابدأ مشروعاً','hero.scroll':'مرّر للاستكشاف',
+    'hero.view':'استكشف المجموعات','hero.s1':'فلل G+2','hero.s2':'مساكن G+3','hero.s3':'تاون هاوس G+3','hero.s4':'مباني المرافق','hero.start':'ابدأ مشروعاً','hero.scroll':'مرّر للاستكشاف','hero.film':'دبي',
     'intro.badge':'سنوات من<br>الحرفية',
     'intro.kicker':'بيت الجوهري',
     'intro.h2':'حرفيّون متفانون، <em>كل التخصصات</em> تحت سقف واحد.',
@@ -1965,6 +2091,7 @@
   (function(){
     var imgs = document.querySelectorAll('.hero-media img');
     var dots = document.querySelectorAll('.hs');
+    if(!reduce && document.querySelector('.hero-film')) return; // MOTION TRIAL: the block at the end of this script drives the hero
     if(imgs.length < 2) return;
     var cur = 0, timer = null;
     function show(i){
@@ -2446,6 +2573,308 @@
       .then(function(){ if(btn) btn.disabled = false; });
     });
   }
+
+  /* =====================================================================
+     MOTION TRIAL (branch motion-trial): video and movement
+     Self-contained. Pairs with the "MOTION TRIAL" block at the end of the
+     stylesheet. With reduced motion it only removes the film elements and
+     leaves the page exactly as it was.
+     ===================================================================== */
+  (function(){
+    var root = document.documentElement;
+    var hero = document.querySelector('.hero');
+    var film = hero && hero.querySelector('.hero-film');
+    var filmBtn = hero && hero.querySelector('.hf');
+    var cta = document.querySelector('.cta');
+    var ctaFilm = cta && cta.querySelector('.cta-film');
+    var saveData = !!(navigator.connection && navigator.connection.saveData);
+    var canVideo = !reduce && !saveData && !!(film && film.canPlayType && film.canPlayType('video/mp4'));
+    function quiet(p){ if(p && p.catch) p.catch(function(){}); }
+    function drop(el){ if(el && el.parentNode) el.parentNode.removeChild(el); }
+    function dropFilm(){ if(film){ try{ film.pause(); }catch(e){} drop(film); film = null; } drop(filmBtn); filmBtn = null; if(hero){ hero.classList.remove('has-film'); hero.classList.add('no-film'); } }
+
+    if(reduce){ dropFilm(); drop(ctaFilm); return; }
+    root.classList.add('mt-on');
+
+    /* ---- Hero: film first, then the four photo slides, then the film again ---- */
+    (function(){
+      if(!hero) return;
+      var imgs = hero.querySelectorAll('.hero-media img');
+      var dots = Array.prototype.slice.call(hero.querySelectorAll('.hs'));
+      if(!imgs.length) return;
+      var SLIDE = 6500, FILM = 15000;
+      var cur = 0, mode = 'photo', timer = null, live = true, inView = true;
+      var filmReady = false, fresh = true, wantFilm = false;
+      if(!canVideo) dropFilm();
+
+      function setDots(i){
+        dots.forEach(function(d, j){ d.classList.toggle('on', j === i); });
+        if(filmBtn) filmBtn.classList.toggle('on', i === -1);
+      }
+      function showPhoto(i){
+        if(i !== cur){
+          var prev = imgs[cur];
+          prev.classList.remove('on'); prev.classList.add('off'); // hold the settled zoom while fading out
+          setTimeout(function(){ prev.classList.remove('off'); }, 1900);
+          imgs[i].classList.add('on');
+          cur = i;
+        }
+        setDots(i);
+      }
+      function arm(ms){ clearTimeout(timer); timer = live ? setTimeout(next, ms) : null; }
+      function next(){
+        fresh = false;
+        if(mode === 'film'){ toPhotos(0); return; }
+        if(cur < imgs.length - 1){ showPhoto(cur + 1); arm(SLIDE); }
+        else if(film && filmReady){ toFilm(true); }
+        else { showPhoto(0); arm(SLIDE); }
+      }
+      function toPhotos(i){
+        mode = 'photo';
+        if(i === cur){ var im = imgs[i]; im.style.animation = 'none'; void im.offsetWidth; im.style.animation = ''; } // replay the slow zoom while still covered
+        if(film){
+          film.classList.remove('on');
+          setTimeout(function(){ if(mode === 'photo' && film) film.pause(); }, 1700);
+        }
+        showPhoto(i);
+        arm(SLIDE);
+      }
+      function toFilm(fromCycle){
+        if(!film) return;
+        var done = false, p;
+        function go(){
+          if(done) return; done = true;
+          if(!film) return;
+          mode = 'film'; wantFilm = false;
+          film.classList.add('on');
+          if(filmBtn){ filmBtn.classList.remove('on'); void filmBtn.offsetWidth; } // restart its progress bar
+          setDots(-1);
+          arm(FILM);
+          // once the film covers the photos, rewind them to the first slide
+          setTimeout(function(){
+            if(mode !== 'film' || cur === 0) return;
+            imgs[cur].classList.remove('on'); imgs[0].classList.add('on'); cur = 0;
+          }, 2000);
+        }
+        function fail(e){
+          if(done) return; done = true;
+          if(!live) return; // interrupted by scrolling away or a hidden tab: resumed later
+          if(e && e.name === 'NotAllowedError') dropFilm(); // autoplay refused: photos only from now on
+          else if(film) film.pause();                       // stalled: carry on with the photos, try again next round
+          mode = 'photo';
+          if(fromCycle) showPhoto(0); else setDots(cur);
+          arm(SLIDE);
+        }
+        clearTimeout(timer);
+        timer = setTimeout(fail, 5000);
+        try{ if(film.currentTime > .4) film.currentTime = 0; p = film.play(); }catch(e){ fail(e); return; }
+        if(p && p.then) p.then(go, fail); else go();
+      }
+      // Start the film hidden. Phones only buffer a video once playback has been asked for.
+      function prime(){
+        if(!film || filmReady || mode === 'film') return;
+        var p; try{ p = film.play(); }catch(e){ return; }
+        if(p && p.catch) p.catch(function(e){ if(e && e.name === 'NotAllowedError') dropFilm(); });
+      }
+      // Enough is buffered to show it without stalling.
+      function primed(){
+        if(!film || filmReady) return;
+        var b = film.buffered, end = b.length ? b.end(b.length - 1) : 0;
+        if(film.readyState < 3 || (film.readyState < 4 && end < Math.min(film.duration || 6, 6))) return;
+        filmReady = true;
+        // ready during the opening slide: cut to the film now; otherwise it waits and joins the rotation after slide four
+        if(live && mode === 'photo' && (fresh || wantFilm)) toFilm(false);
+        else if(mode === 'photo') film.pause();
+      }
+
+      dots.forEach(function(d, j){
+        d.addEventListener('click', function(){
+          fresh = false; wantFilm = false;
+          if(mode === 'film') toPhotos(j); else { showPhoto(j); arm(SLIDE); }
+        });
+      });
+      if(filmBtn) filmBtn.addEventListener('click', function(){
+        if(mode === 'film') return;
+        if(filmReady) toFilm(false); else { wantFilm = true; prime(); }
+      });
+
+      function setLive(v){
+        if(v === live) return;
+        live = v;
+        if(!v){ clearTimeout(timer); timer = null; if(film) film.pause(); return; }
+        if(mode === 'film' && film) toFilm(false); else { arm(SLIDE); prime(); }
+      }
+      if('IntersectionObserver' in window){
+        new IntersectionObserver(function(es){ es.forEach(function(e){ inView = e.isIntersecting; setLive(inView && !document.hidden); }); }, {threshold:0}).observe(hero);
+      }
+      document.addEventListener('visibilitychange', function(){ setLive(inView && !document.hidden); });
+
+      if(film){
+        hero.classList.add('has-film');
+        film.muted = true;
+        film.addEventListener('loadedmetadata', function(){
+          if(!film) return;
+          if(film.duration && isFinite(film.duration)){ FILM = Math.round(film.duration * 1000); hero.style.setProperty('--film', film.duration + 's'); }
+          if(live) prime();
+        });
+        ['playing', 'progress', 'canplaythrough', 'timeupdate'].forEach(function(ev){ film.addEventListener(ev, primed); });
+        film.addEventListener('error', function(){ if(mode === 'film'){ dropFilm(); showPhoto(0); arm(SLIDE); } else dropFilm(); });
+        var loadFilm = function(){
+          if(!film) return;
+          var phone = window.matchMedia('(max-width:700px) and (orientation:portrait)').matches;
+          film.src = film.getAttribute(phone ? 'data-src-phone' : 'data-src');
+          film.preload = 'auto';
+          film.load();
+          setTimeout(function(){ if(live) prime(); }, 1500); // in case metadata is withheld until playback is requested
+        };
+        // never compete with first paint: fetch the film only after the page itself has loaded
+        if(document.readyState === 'complete') loadFilm(); else window.addEventListener('load', loadFilm);
+      }
+      setDots(0);
+      arm(SLIDE);
+    })();
+
+    /* ---- Closing statement: ambient film, loaded when near, paused when away ---- */
+    if(ctaFilm){
+      if(!canVideo || !('IntersectionObserver' in window)){ drop(ctaFilm); ctaFilm = null; }
+      else {
+        var ctaLoaded = false, ctaNear = false;
+        var ctaSync = function(){
+          if(!ctaFilm) return;
+          if(ctaNear && !document.hidden){
+            if(!ctaLoaded){ ctaLoaded = true; ctaFilm.muted = true; ctaFilm.src = ctaFilm.getAttribute('data-src'); ctaFilm.load(); }
+            quiet(ctaFilm.play());
+          } else if(ctaLoaded){ ctaFilm.pause(); }
+        };
+        ctaFilm.addEventListener('playing', function(){ ctaFilm.classList.add('on'); cta.classList.add('has-film'); });
+        ctaFilm.addEventListener('error', function(){ cta.classList.remove('has-film'); drop(ctaFilm); ctaFilm = null; });
+        new IntersectionObserver(function(es){ es.forEach(function(e){ ctaNear = e.isIntersecting; ctaSync(); }); }, {rootMargin:'300px 0px'}).observe(cta);
+        document.addEventListener('visibilitychange', ctaSync);
+      }
+    }
+
+    /* ---- Headings: split into words that rise out of a mask ---- */
+    var splitEls = Array.prototype.slice.call(document.querySelectorAll('.hero-copy h1,.intro-copy h2,.bld-head h2,.bld-in h3,.cap-intro h2,.shelf-copy h3,.sec-head h2,.cta-inner h2,.contact-left h2'));
+    function splitWords(el){
+      if(el.querySelector('.mt-w')) return;
+      var toks = [], ok = true;
+      function words(str, em){
+        str.split(/(\s+)/).forEach(function(p){ if(p) toks.push(/^\s+$/.test(p) ? {sp:true} : {t:p, em:em}); });
+      }
+      Array.prototype.forEach.call(el.childNodes, function(n){
+        if(n.nodeType === 3) words(n.nodeValue, false);
+        else if(n.nodeType === 1 && n.tagName === 'BR') toks.push({br:true});
+        else if(n.nodeType === 1 && n.tagName === 'EM' && !n.children.length) words(n.textContent, true);
+        else if(n.nodeType === 1) ok = false;
+      });
+      if(!ok || !toks.length) return;
+      var frag = document.createDocumentFragment(), inner = null, i = 0;
+      toks.forEach(function(k){
+        if(k.br){ inner = null; frag.appendChild(document.createElement('br')); return; }
+        if(k.sp){ inner = null; frag.appendChild(document.createTextNode(' ')); return; }
+        if(!inner){ // pieces with no space between them (a word that runs into an <em>) share one mask
+          var w = document.createElement('span'); w.className = 'mt-w';
+          inner = document.createElement('span'); inner.style.setProperty('--i', i++);
+          w.appendChild(inner); frag.appendChild(w);
+        }
+        if(k.em){ var e = document.createElement('em'); e.textContent = k.t; inner.appendChild(e); }
+        else inner.appendChild(document.createTextNode(k.t));
+      });
+      el.textContent = '';
+      el.appendChild(frag);
+      el.classList.add('mt-split');
+    }
+    function revealWords(el){
+      if(el.classList.contains('mt-in')) return;
+      el.classList.add('mt-in');
+      var n = el.querySelectorAll('.mt-w').length;
+      setTimeout(function(){ el.classList.add('mt-done'); }, 1250 + n * 55); // unmask afterwards so nothing stays clipped
+    }
+    splitEls.forEach(splitWords);
+    langHooks.push(function(){ splitEls.forEach(splitWords); }); // a language switch rewrites the text: split again, state is kept on the heading
+
+    /* ---- Groups whose children arrive in sequence ---- */
+    var groups = Array.prototype.slice.call(document.querySelectorAll('.figures .wrap,.pf-cards,.books,.bld-in,.cap-assure'));
+    groups.forEach(function(g){
+      g.classList.add('mt-stg');
+      Array.prototype.forEach.call(g.children, function(c, i){ c.style.setProperty('--i', i); });
+    });
+
+    if('IntersectionObserver' in window){
+      var seen = new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if(!e.isIntersecting) return;
+          seen.unobserve(e.target);
+          if(e.target.classList.contains('mt-stg')) e.target.classList.add('mt-in'); else revealWords(e.target);
+        });
+      }, {threshold:0.15, rootMargin:'0px 0px -6% 0px'});
+      splitEls.forEach(function(el){ if(el.closest('.hero')) setTimeout(function(){ revealWords(el); }, 550); else seen.observe(el); });
+      groups.forEach(function(g){ seen.observe(g); });
+    } else {
+      splitEls.forEach(revealWords);
+      groups.forEach(function(g){ g.classList.add('mt-in'); });
+    }
+
+    /* ---- Client logos: endless row ---- */
+    (function(){
+      var grid = document.querySelector('.clients-grid');
+      if(!grid || grid.children.length < 4) return;
+      var track = document.createElement('div'); track.className = 'mt-track';
+      var items = Array.prototype.slice.call(grid.children);
+      items.forEach(function(c, i){ if(i < 4) c.classList.add('mt-big'); track.appendChild(c); });
+      items.forEach(function(c){
+        var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true');
+        var im = k.querySelector('img'); if(im){ im.loading = 'eager'; im.alt = ''; }
+        track.appendChild(k);
+      });
+      grid.appendChild(track);
+      grid.classList.add('mt-marquee', 'mt-idle');
+      if('IntersectionObserver' in window){
+        new IntersectionObserver(function(es){ es.forEach(function(e){ grid.classList.toggle('mt-idle', !e.isIntersecting); }); }, {rootMargin:'80px 0px'}).observe(grid);
+      } else grid.classList.remove('mt-idle');
+    })();
+
+    /* ---- Scroll: progress hairline and parallax (one rAF per scroll frame) ---- */
+    var prog = document.createElement('div'); prog.className = 'mt-prog'; prog.setAttribute('aria-hidden', 'true');
+    var progBar = document.createElement('i'); prog.appendChild(progBar); document.body.appendChild(prog);
+    var heroMedia = hero && hero.querySelector('.hero-media');
+    var layers = [];
+    Array.prototype.forEach.call(document.querySelectorAll('.bld-panel'), function(p){
+      var im = p.querySelector('.bld-bg img'); if(im) layers.push({host:p, els:[im], amp:.05, on:false});
+    });
+    if(cta){
+      var cels = Array.prototype.slice.call(cta.querySelectorAll('.cta-media img,.cta-media video'));
+      if(cels.length) layers.push({host:cta, els:cels, amp:.05, on:false});
+    }
+    if('IntersectionObserver' in window){
+      var near = new IntersectionObserver(function(es){
+        es.forEach(function(e){ layers.forEach(function(l){ if(l.host === e.target) l.on = e.isIntersecting; }); });
+        queue();
+      }, {rootMargin:'120px 0px'});
+      layers.forEach(function(l){ near.observe(l.host); });
+    } else layers.forEach(function(l){ l.on = true; });
+    var ticking = false;
+    function frame(){
+      ticking = false;
+      var y = window.pageYOffset || 0, vh = window.innerHeight;
+      var max = Math.max(1, root.scrollHeight - vh);
+      progBar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, y / max)).toFixed(4) + ')';
+      if(heroMedia && y < vh * 1.2) heroMedia.style.transform = 'translate3d(0,' + (y * .16).toFixed(1) + 'px,0)';
+      layers.forEach(function(l){
+        if(!l.on) return;
+        var r = l.host.getBoundingClientRect();
+        var p = ((r.top + r.height / 2) - vh / 2) / ((vh + r.height) / 2); // +1 entering from below, -1 leaving at the top
+        p = Math.max(-1, Math.min(1, p));
+        var t = 'translate3d(0,' + (-p * l.amp * r.height).toFixed(1) + 'px,0) scale(1.12)';
+        l.els.forEach(function(el){ el.style.transform = t; });
+      });
+    }
+    function queue(){ if(!ticking){ ticking = true; requestAnimationFrame(frame); } }
+    window.addEventListener('scroll', queue, {passive:true});
+    window.addEventListener('resize', queue);
+    queue();
+  })();
+  /* ===================== END MOTION TRIAL (script) ===================== */
 })();
 </script>
 
