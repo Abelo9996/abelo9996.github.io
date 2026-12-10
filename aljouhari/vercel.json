@@ -1,0 +1,12 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "buildCommand": "node build-ar.mjs",
+  "outputDirectory": ".",
+  "headers": [
+    {
+      "source": "/(images|videos|catalogues)/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
+    }
+  ]
+}
