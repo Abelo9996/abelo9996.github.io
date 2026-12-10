@@ -1057,6 +1057,74 @@
     .intro-figure::before{display:none!important}
   }
   /* ===================== END MOTION TRIAL (styles) ===================== */
+
+  /* ===================== DEVICE FIT: small phones, phones held sideways, touch, very large screens ===================== */
+  .kicker{text-wrap:balance}
+  nav ul.open{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  @media(max-width:860px){
+    .pf-m,.pdf-note,.gallery figcaption .ct{font-size:11px}
+    .bld-scroll{font-size:10.5px}
+  }
+  @media(max-width:560px){
+    .hero .hero-copy .kicker{font-size:10.5px;letter-spacing:.12em;line-height:1.7}
+    .mt-track .client{width:128px;height:92px}
+  }
+  @media(max-width:300px){
+    .hero-dock .hs{padding:10px}
+    .hero-dock .hs-l{font-size:12px}
+    .nav-right{gap:10px}
+    .lang-btn{min-width:0;padding-left:9px;padding-right:9px}
+    .brand{gap:8px}
+    .nav .brand{margin-inline-end:4px}
+    .wrap.nav{gap:4px}
+  }
+  /* Phones held sideways: the whole hero fits the screen, with the dock in a single row */
+  @media(max-height:520px) and (orientation:landscape){
+    .hero{height:100vh;height:100svh;min-height:300px}
+    .hero-foot{bottom:14px}
+    .hero-copy{margin-bottom:14px}
+    .hero .hero-copy h1{font-size:clamp(24px,4vw,34px);margin-top:6px}
+    .hero-dock{display:flex;min-height:50px}
+    .hero-dock .hs{padding:8px 12px;gap:2px;border-bottom:0;border-inline-end:1px solid rgba(255,255,255,.12)!important}
+    .hero-dock .hs-k{display:none}
+    .hero-dock .hs-l{display:block;font-size:12.5px}
+    .hero-dock .hs-bar{bottom:-1px}
+    .hf{flex-direction:row;align-items:center;gap:8px;min-width:0;padding:8px 14px;border-bottom:0;border-inline-end:1px solid rgba(255,255,255,.12)}
+    .hf .hs-bar{bottom:-1px}
+    .hd-cta{padding:0 18px;font-size:10.5px;letter-spacing:.14em}
+    .bld-panel{height:auto;min-height:max(100vh,420px);min-height:max(100svh,420px)}
+    nav ul.open{padding:62px 32px 20px;gap:0}
+    nav ul.open a{padding:7px 0}
+  }
+  @media(max-height:520px) and (orientation:landscape) and (max-width:760px){
+    .hd-cta{display:none}
+  }
+  @media(max-height:520px) and (orientation:landscape) and (max-width:620px){
+    .hero-dock .hs{padding:8px}
+    .hero-dock .hs-l{font-size:12px}
+    .hf{padding:8px 10px}
+  }
+  /* Touch screens: every control gets a 44px target without changing how it looks */
+  @media(pointer:coarse){
+    .lang-btn{min-height:44px}
+    .hf{min-height:44px}
+    .bld-link,.util-r a,.util-lang,.pv,.gf{position:relative}
+    .bld-link::after,.util-r a::after,.util-lang::after,.pv::before,.gf::before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+  }
+  /* Very large screens: the headline keeps its presence */
+  @media(min-width:1800px){
+    .hero .hero-copy h1{font-size:72px}
+    .hero .hero-copy .kicker{font-size:11.5px}
+    .hero-dock{min-height:84px}
+    .hero-dock .hs-l{font-size:15.5px}
+  }
+  @media(min-width:2400px){
+    .hero .hero-copy h1{font-size:84px}
+    .hero-dock{min-height:92px}
+    .hero-dock .hs-l{font-size:16.5px}
+    .hd-cta{font-size:12px;padding:0 46px}
+  }
+  /* ===================== END DEVICE FIT ===================== */
 </style>
 </head>
 <body>
