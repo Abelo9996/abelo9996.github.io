@@ -1,1 +1,0 @@
-function e(e,t){let n=e.trim();if(n.includes(`@`))return!0;let r=(t??``).split(`@`)[0].trim().toLowerCase();return!n||!r?!1:/^\p{L}+$/u.test(r)?n===r:n.toLowerCase()===r}var t=`Use a first name or a nickname, not an email address.`,n=(t,n,r=``)=>{let i=String(t??``).trim();return!i||e(i,n)?r:i};export{e as n,n as r,t};
