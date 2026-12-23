@@ -1,0 +1,1 @@
+import{t as e}from"./Pic-DrRqDKHq.js";import{t}from"./react-DvFIeGfB.js";var n=t(),r=({e:t})=>t===`🍑`?(0,n.jsx)(`span`,{className:`em-draw`,children:(0,n.jsx)(e,{emoji:t})}):(0,n.jsx)(n.Fragment,{children:t}),i=(e,t)=>e&&e!==`🍑`?`${e} ${t}`:t;export{i as n,r as t};
