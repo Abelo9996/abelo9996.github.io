@@ -1,0 +1,1 @@
+import{o as e}from"./rolldown-runtime-BCiCTKAo.js";import{i as t}from"./react-DvFIeGfB.js";var n=e(t(),1),r=null,i=new Set,a=e=>{r=e,i.forEach(e=>e())},o=e=>a(e),s=()=>a(null),c=()=>(0,n.useSyncExternalStore)(e=>(i.add(e),()=>{i.delete(e)}),()=>r,()=>r);export{o as n,c as r,s as t};

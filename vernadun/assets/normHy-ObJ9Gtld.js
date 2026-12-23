@@ -1,0 +1,1 @@
+function e(e){return e.toLowerCase().replace(/[՞՛՜։.,!?«»"':;()…]/g,``).replace(/\s+/g,` `).trim()}export{e as t};

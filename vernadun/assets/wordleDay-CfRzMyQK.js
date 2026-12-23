@@ -1,0 +1,1 @@
+var e={kids:4,youth:5,adult:5},t=Date.UTC(2026,0,1);function n(e=Date.now()){let n=new Date(e);return Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-t)/864e5)+1}export{n,e as t};

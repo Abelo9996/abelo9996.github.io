@@ -1,0 +1,1 @@
+var e=e=>`h:${e}`,t=e=>`ms-${e}`;export{t as n,e as t};

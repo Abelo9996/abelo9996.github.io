@@ -1,0 +1,1 @@
+import{r as e}from"./motion-BJ_pxCyN.js";import{t}from"./react-DvFIeGfB.js";var n=t(),r=({children:t})=>(0,n.jsx)(e,{reducedMotion:`user`,children:t});export{r as t};

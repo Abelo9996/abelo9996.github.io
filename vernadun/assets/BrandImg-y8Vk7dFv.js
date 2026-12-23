@@ -1,0 +1,1 @@
+import{t as e}from"./react-DvFIeGfB.js";var t=e();function n({kind:e,className:n,alt:r=``,width:i,height:a}){let o=`/vernadun/`;return(0,t.jsxs)(`picture`,{children:[(0,t.jsx)(`source`,{srcSet:`${o}${e}-dark.webp`,media:`(prefers-color-scheme: dark)`}),(0,t.jsx)(`img`,{className:n,src:`${o}${e}.webp`,alt:r,width:i,height:a})]})}export{n as t};

@@ -1,0 +1,1 @@
+var e=[`choose`,`match`,`order`,`fill`,`listen`,`dictation`],t=t=>e.includes(t.kind);export{t as n,e as t};

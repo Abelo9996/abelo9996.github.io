@@ -1,0 +1,1 @@
+import{t as e}from"./react-DvFIeGfB.js";var t=e();function n({children:e,label:n=`Learn more`}){return(0,t.jsxs)(`details`,{className:`learn-more`,children:[(0,t.jsx)(`summary`,{children:n}),(0,t.jsx)(`div`,{className:`learn-more-body`,children:e})]})}export{n as t};
